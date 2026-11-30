@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des docteurs</title>
+</head>
+<body>
+
+    <h1>Liste des docteurs</h1>
+
+    <ul>
+        {% for doctor in doctors %}
+            <li>
+                <a href="#">
+                    {{ doctor.username }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Aucun docteur enregistré.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

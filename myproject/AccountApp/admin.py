@@ -1,9 +1,22 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
+from AppointmentApp.models import Appointment
+
 from .models import Doctor, Patient, Specialty, User
 
-admin.site.register(User, UserAdmin)
+
+class AppointmentStacked(admin.StackedInline):
+    model = Appointment
+    extra = 0
+    fields = ('appointment_date', 'duration_minutes', 'status', 'patient', 'reason')
+
+
+@admin.register(User)
+class UserAdminPers(UserAdmin):
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        ('Informations utilisateur', {'fields': ('email', 'first_name', 'last_name')}),
+    )
 
 
 @admin.register(Specialty)
@@ -17,6 +30,7 @@ class DoctorAdmin(UserAdmin):
     list_display = ('username', 'first_name', 'last_name', 'license_number', 'phone')
     search_fields = ('username', 'first_name', 'last_name', 'license_number')
     filter_horizontal = ('groups', 'user_permissions', 'specialties')
+    inlines = [AppointmentStacked]
 
     fieldsets = UserAdmin.fieldsets + (
         ('Informations médecin', {'fields': ('license_number', 'phone', 'specialties')}),
@@ -49,3 +63,9 @@ class PatientAdmin(UserAdmin):
         if obj:
             return (*readonly, 'national_id')
         return readonly
+        
+        class ListDoctorView(listView):
+            model = Doctor
+            template_name = 'AccountApp/liste.html'
+            context_object_name = 'doctors'
+            
