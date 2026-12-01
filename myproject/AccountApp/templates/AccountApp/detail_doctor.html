@@ -1,0 +1,12 @@
+<h1>Détail docteur {{ doc.id }}</h1>
+<p>{{ doc.first_name }} {{ doc.last_name }} ({{ doc.email }})</p>
+
+<h2>Rendez-vous</h2>
+<ul>
+    {% for a in liste %}
+        <li>{{ a.appointment_date }} : {{ a.reason }}</li>
+    {% empty %}
+        <p>Liste vide</p>
+    {% endfor %}
+</ul>
+<a href="{% url 'listedoctors' %}">Retour</a>

@@ -1,24 +1,9 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des docteurs</title>
-</head>
-<body>
-
-    <h1>Liste des docteurs</h1>
-
-    <ul>
-        {% for doctor in doctors %}
-            <li>
-                <a href="#">
-                    {{ doctor.username }}
-                </a>
-            </li>
-        {% empty %}
-            <li>Aucun docteur enregistré.</li>
-        {% endfor %}
-    </ul>
-
-</body>
-</html>
+<h1>Liste des docteurs</h1>
+<a href="{% url 'createdoctor' %}">Ajouter un docteur</a>
+<ul>
+    {% for d in doctors %}
+        <li><a href="{% url 'detaildoctor' d.pk %}">{{ d.username }}</a></li>
+    {% empty %}
+        <li>Aucun docteur enregistré.</li>
+    {% endfor %}
+</ul>
