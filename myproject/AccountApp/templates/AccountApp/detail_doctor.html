@@ -1,12 +1,51 @@
-<h1>Détail docteur {{ doc.id }}</h1>
-<p>{{ doc.first_name }} {{ doc.last_name }} ({{ doc.email }})</p>
+<h1>Dr {{ doc.first_name }} {{ doc.last_name }}</h1>
 
-<h2>Rendez-vous</h2>
+<h2>Informations</h2>
 <ul>
-    {% for a in liste %}
-        <li>{{ a.appointment_date }} : {{ a.reason }}</li>
+    <li>Username : {{ doc.username }}</li>
+    <li>Email : {{ doc.email }}</li>
+    <li>Téléphone : {{ doc.phone }}</li>
+    <li>N° licence : {{ doc.license_number }}</li>
+</ul>
+
+<h2>Spécialités</h2>
+<ul>
+    {% for s in specialties %}
+        <li>{{ s.name }}</li>
     {% empty %}
-        <p>Liste vide</p>
+        <li>Aucune spécialité.</li>
     {% endfor %}
 </ul>
-<a href="{% url 'listedoctors' %}">Retour</a>
+
+<h2>Rendez-vous</h2>
+<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Patient</th>
+        <th>Durée</th>
+        <th>Statut</th>
+    </tr>
+    {% for rdv in rdvs %}
+    <tr>
+        <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+        <td>{{ rdv.patient.username }}</td>
+        <td>{{ rdv.duration_minutes }} min</td>
+        <td>{{ rdv.get_status_display }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">Aucun rendez-vous.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Patients</h2>
+<ul>
+    {% for p in patients %}
+        <li>{{ p.last_name }} {{ p.first_name }} ({{ p.username }})</li>
+    {% empty %}
+        <li>Aucun patient.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'listedoctors' %}">« Retour à la liste des médecins</a></p>

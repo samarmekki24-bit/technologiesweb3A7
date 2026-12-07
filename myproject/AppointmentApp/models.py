@@ -14,7 +14,7 @@ class Appointment(models.Model):
         "AccountApp.Doctor",
         on_delete=models.CASCADE,
         related_name="appointments",
-        verbose_name="Doctor",
+        verbose_name="Médecin",
     )
     patient = models.ForeignKey(
         "AccountApp.Patient",
@@ -22,23 +22,27 @@ class Appointment(models.Model):
         related_name="appointments",
         verbose_name="Patient",
     )
-    reason = models.TextField()
+    reason = models.TextField("Motif de consultation")
     prescription = models.FileField(
+        "Ordonnance (PDF)",
         upload_to="prescriptions/",
         blank=True,
         validators=[FileExtensionValidator(allowed_extensions=["pdf"])],
     )
     status = models.CharField(
+        "Statut",
         max_length=10,
         choices=Status.choices,
         default=Status.PENDING,
     )
-    duration_minutes = models.PositiveIntegerField(default=30)
-    appointment_date = models.DateTimeField()
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    duration_minutes = models.PositiveIntegerField("Durée (minutes)", default=30)
+    appointment_date = models.DateTimeField("Date du rendez-vous")
+    created_at = models.DateTimeField("Créé le", auto_now_add=True)
+    updated_at = models.DateTimeField("Modifié le", auto_now=True)
 
     class Meta:
+        verbose_name = "Rendez-vous"
+        verbose_name_plural = "Rendez-vous"
         ordering = ["appointment_date"]
         constraints = [
             models.UniqueConstraint(

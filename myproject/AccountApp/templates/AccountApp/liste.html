@@ -1,9 +1,41 @@
-<h1>Liste des docteurs</h1>
-<a href="{% url 'createdoctor' %}">Ajouter un docteur</a>
-<ul>
-    {% for d in doctors %}
-        <li><a href="{% url 'detaildoctor' d.pk %}">{{ d.username }}</a></li>
+<h1>Liste des médecins</h1>
+
+<p>
+    <a href="{% url 'createdoctor' %}">Ajouter un docteur</a> |
+    <a href="{% url 'liste_patients' %}">Liste des patients</a>
+</p>
+
+<table border="1">
+    <tr>
+        <th>Username</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>N° licence</th>
+        <th>Spécialités</th>
+        <th>Détails</th>
+    </tr>
+    {% for doctor in doctors %}
+    <tr>
+        <td>{{ doctor.username }}</td>
+        <td>{{ doctor.last_name }}</td>
+        <td>{{ doctor.first_name }}</td>
+        <td>{{ doctor.email }}</td>
+        <td>{{ doctor.phone }}</td>
+        <td>{{ doctor.license_number }}</td>
+        <td>
+            {% for s in doctor.specialties.all %}
+                {{ s.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                -
+            {% endfor %}
+        </td>
+        <td><a href="{% url 'detaildoctor' doctor.pk %}">Détails</a></td>
+    </tr>
     {% empty %}
-        <li>Aucun docteur enregistré.</li>
+    <tr>
+        <td colspan="8">Aucun médecin enregistré.</td>
+    </tr>
     {% endfor %}
-</ul>
+</table>

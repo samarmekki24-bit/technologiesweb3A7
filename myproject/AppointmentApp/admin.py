@@ -34,12 +34,22 @@ class DateAppointmentFilter(admin.SimpleListFilter):
 
 @admin.register(Appointment)
 class AppointmentAdmin(admin.ModelAdmin):
-    list_display = ('appointment_date', 'doctor', 'patient', 'status', 'duration_minutes')
+    list_display = (
+        'appointment_date', 'doctor', 'patient', 'status',
+        'duree', 'motif_court',
+    )
+    list_display_links = ('appointment_date',)
     list_filter = ('status', 'doctor', DateAppointmentFilter)
-    search_fields = ('doctor__last_name', 'patient__last_name', 'reason')
+    search_fields = (
+        'doctor__last_name', 'doctor__first_name',
+        'patient__last_name', 'patient__first_name',
+        'reason',
+    )
     date_hierarchy = 'appointment_date'
-    list_per_page = 2
+    list_per_page = 20
+    list_select_related = ('doctor', 'patient')
     ordering = ('appointment_date',)
+    autocomplete_fields = ('doctor', 'patient')
     readonly_fields = ('created_at', 'updated_at')
 
     fieldsets = (
@@ -49,10 +59,20 @@ class AppointmentAdmin(admin.ModelAdmin):
         ('Date / Durée', {
             'fields': (('appointment_date', 'duration_minutes'),),
         }),
-        ('Patient / Docteurs', {
+        ('Patient / Docteur', {
             'fields': ('doctor', 'patient'),
         }),
         ('Planification', {
             'fields': ('created_at', 'updated_at'),
+            'classes': ('collapse',),
         }),
     )
+
+    @admin.display(description="Durée", ordering='duration_minutes')
+    def duree(self, obj):
+        return f"{obj.duration_minutes} min"
+
+    @admin.display(description="Motif")
+    def motif_court(self, obj):
+        texte = str(obj.reason or "")
+        return texte if len(texte) <= 40 else texte[:40] + "…"
