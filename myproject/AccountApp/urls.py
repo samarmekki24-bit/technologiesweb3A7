@@ -1,3 +1,4 @@
+from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 
 from .views import (
@@ -5,11 +6,11 @@ from .views import (
     DeleteRdv,
     ListDoctorView,
     ListPatient,
+    MesRdv,
     UpdateRdv,
     annuler_rdv,
     detailDoctor,
     home,
-    MesRdv,
 )
 
 urlpatterns = [
@@ -26,4 +27,8 @@ urlpatterns = [
     path("patients/<int:patient_id>/rdv/<int:rdv_id>/annuler/", annuler_rdv, name="annuler_rdv"),
     path("rdv/<int:rdv_id>/modifier/", UpdateRdv.as_view(), name="update_rdv"),
     path("rdv/<int:rdv_id>/supprimer/", DeleteRdv.as_view(), name="delete_rdv"),
+
+    # Authentification
+    path("login/", LoginView.as_view(template_name="registration/login.html"), name="login"),
+    path("logout/", LogoutView.as_view(), name="logout"),
 ]

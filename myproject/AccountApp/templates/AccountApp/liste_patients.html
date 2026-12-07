@@ -1,7 +1,8 @@
 <h1>Liste des patients</h1>
 
 <p>
-    <a href="{% url 'listedoctors' %}">Liste des médecins</a>
+    <a href="{% url 'listedoctors' %}">Liste des médecins</a> |
+    {% include 'AccountApp/logout_button.html' %}
 </p>
 
 <table border="1">
